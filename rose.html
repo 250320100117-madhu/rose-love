@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(to bottom, #000000, #1a001a);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3em;
+        color: #ff4d6d;
+        animation: glow 2s infinite alternate;
+    }
+
+    p {
+        font-size: 1.2em;
+        margin-top: 10px;
+    }
+
+    .rose {
+        font-size: 80px;
+        animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff4d6d; }
+        to { text-shadow: 0 0 25px #ff99aa; }
+    }
+
+    .hearts span {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: rise 6s linear infinite;
+    }
+
+    @keyframes rise {
+        0% {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 16px;
+        background: #ff4d6d;
+        border: none;
+        border-radius: 30px;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 10px #ff4d6d;
+    }
+
+    button:hover {
+        background: #ff1a4d;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="rose">🌹</div>
+    <h1>Happy Rose Day</h1>
+    <p>This rose is for you 💖<br>
+       To say I care more than words can ever show 🌸</p>
+
+    <button onclick="playMusic()">Play Surprise 🎶</button>
+</div>
+
+<div class="hearts"></div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic() {
+    document.getElementById("music").play();
+}
+
+// floating hearts
+const hearts = document.querySelector(".hearts");
+
+setInterval(() => {
+    const heart = document.createElement("span");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    hearts.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
